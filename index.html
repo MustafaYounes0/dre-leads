@@ -417,6 +417,27 @@ function followupsHtml(){
       return leadCard(l, extra);
     }).join("")).join("");
 }
+// ---------------- cost per lead (admin only; server also enforces) ----------------
+let cpl = null, cplAt = 0, cplLeads = -1;
+function cplHtml(){
+  if (!cpl || cpl.error) return "";
+  const n = (x)=> x==null ? "—" : Math.round(x).toLocaleString("en-US");
+  const ar = LANG==="ar";
+  return `<div class="card" style="padding:12px 14px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center">
+    <div><div class="s">${ar?"تكلفة الليد (الكل)":"Cost per lead (all)"}</div><div style="font-size:22px;font-weight:700">${n(cpl.cplAll)} <small>AED</small></div><div class="s">${n(cpl.spendAll)} ${ar?"درهم":"AED"} · ${cpl.leadsAll} ${ar?"ليد":"leads"}</div></div>
+    <div><div class="s">${ar?"تكلفة الليد (النهارده)":"Cost per lead (today)"}</div><div style="font-size:22px;font-weight:700">${n(cpl.cplToday)} <small>AED</small></div><div class="s">${n(cpl.spendToday)} ${ar?"درهم":"AED"} · ${cpl.leadsToday} ${ar?"ليد":"leads"}</div></div>
+  </div></div>`;
+}
+async function loadCpl(){
+  if (cpl && Date.now()-cplAt < 60000 && cplLeads===leads.length) return;
+  try {
+    const { data:{ session } } = await sb.auth.getSession(); if (!session) return;
+    const r = await fetch(`${URL_}/functions/v1/leads?action=cost`,{method:"POST",headers:{Authorization:`Bearer ${session.access_token}`,apikey:KEY}});
+    if (!r.ok) return;
+    cpl = await r.json(); cplAt = Date.now(); cplLeads = leads.length;
+    const el = document.getElementById("cpl"); if (el) el.innerHTML = cplHtml();
+  } catch {}
+}
 async function listView(){
   header("");
   const tb = T[LANG].tabs;
@@ -427,7 +448,8 @@ async function listView(){
   const list = leads.filter(l => filter==="all" ? true : filter==="followup" ? due(l) : l.status===filter);
   const keys = ["new","all","contacted","no_answer","interested","viewing","won","lost","broker","followup"];
   const tabsHtml = `<div class="tabs">${keys.map(k=>`<button data-f="${k}" class="${filter===k?"on":""}">${tb[k]}${(k==="new"||k==="followup")&&counts[k]?`<span class="count">${counts[k]}</span>`:""}</button>`).join("")}</div>`;
-  view.innerHTML = (await banners()) + tabsHtml + (filter==="followup" ? followupsHtml() : (list.length ? list.map(l=>leadCard(l)).join("") : `<div class="empty">${ic("inbox",36)}${t("noLeads")}</div>`));
+  view.innerHTML = (await banners()) + (me.role==="admin" ? `<div id="cpl">${cplHtml()}</div>` : "") + tabsHtml + (filter==="followup" ? followupsHtml() : (list.length ? list.map(l=>leadCard(l)).join("") : `<div class="empty">${ic("inbox",36)}${t("noLeads")}</div>`));
+  if (me.role==="admin") loadCpl();
   const w = view.querySelector("#who"); if (w) w.onchange = ()=>{ try{sessionStorage.setItem("who",w.value);}catch{} listView(); };
   view.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filter=b.dataset.f; listView();});
   view.querySelectorAll(".lead").forEach(c=>c.onclick=()=>{location.hash="lead/"+c.dataset.id;});

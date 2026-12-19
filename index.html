@@ -45,7 +45,7 @@ main{padding:12px;max-width:640px;margin:0 auto}
 select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230b1f3a' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat;background-position:right 12px center}
 [dir=rtl] select{background-position:left 12px center}
 .pill.new{background:#0b1f3a;color:#fff}
-.pill.lost{border-color:#bbb;color:#888}
+.pill.lost,.pill.wrong_number{border-color:#bbb;color:#888}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #0b1f3a;border-radius:12px;padding:12px 14px;font-size:15px;font-weight:700;background:#0b1f3a;color:#fff;flex:1;text-align:center;text-decoration:none;font-family:inherit}
 .btn.l{background:#fff;color:#0b1f3a;border-color:var(--line)}
@@ -151,8 +151,8 @@ const T = {
   pushDenied:"الإشعارات مغلقة. فعّلها من إعدادات الهاتف لهذا التطبيق.",
   pushNeedPerm:"يجب السماح بالإشعارات من إعدادات الهاتف.",
   bioOffer:"هل تريد فتح التطبيق ببصمة الوجه أو الإصبع على هذا الجهاز؟", enable:"تفعيل", notNow:"ليس الآن", bioFail:"تعذّر التفعيل، جرّب من الإعدادات.",
-  tabs:{new:"جديد",all:"الكل",contacted:"تم التواصل",no_answer:"لم يرد",interested:"مهتم",viewing:"معاينة",won:"تم البيع",lost:"غير مهتم",broker:"وسطاء",followup:"المتابعات"},
-  status:{new:"جديد",contacted:"تم التواصل",no_answer:"لم يرد",interested:"مهتم",viewing:"معاينة",won:"تم البيع",lost:"غير مهتم",broker:"وسيط"},
+  tabs:{new:"جديد",all:"الكل",contacted:"تم التواصل",no_answer:"لم يرد",interested:"مهتم",viewing:"معاينة",won:"تم البيع",lost:"غير مهتم",broker:"وسطاء",wrong_number:"رقم غلط",followup:"المتابعات"},
+  status:{new:"جديد",contacted:"تم التواصل",no_answer:"لم يرد",interested:"مهتم",viewing:"معاينة",won:"تم البيع",lost:"غير مهتم",broker:"وسيط",wrong_number:"رقم غلط"},
   noLeads:"لا يوجد عملاء هنا بعد.", noName:"بدون اسم",
   ocTitleCall:"ما نتيجة المكالمة؟", ocTitleWa:"ما نتيجة المحادثة على واتساب؟", oc:{no_answer:"لم يرد",contacted:"رد وتم التواصل",interested:"مهتم",viewing:"حجز معاينة",lost:"غير مهتم"}, skipLog:"إغلاق دون تسجيل", nextTitle:"متى المتابعة القادمة؟", viewTitle:"متى موعد المعاينة؟", in2h:"بعد ساعتين", tom11:"غدًا 11 صباحًا", in2d:"بعد يومين", in1w:"بعد أسبوع", noDate:"بدون موعد", pickDate:"أو اختر موعدًا", logBtn:"تسجيل نتيجة تواصل", attempts:"محاولات الاتصال: {n}", lastTry:"آخر محاولة {x}", actCall:"مكالمة", actWa:"واتساب", history:"سجل التواصل والملاحظات", pastDate:"لا يمكن اختيار موعد في وقت مضى. اختر موعدًا قادمًا.", owner:"المسؤول", unassigned:"غير محدد", overdue:"متأخرة", today:"اليوم", tomorrow:"غدًا", dayAfter:"بعد غد", thisWeek:"خلال الأسبوع", later:"لاحقًا", late:"متأخر", daysLate:"متأخر {n} يوم", lateToday:"فات موعدها اليوم", whoAll:"جميع الفريق", mine:"المسندة إليّ", noFollow:"لا توجد متابعات مجدولة.", showFor:"عرض متابعات",
   leadTitle:"تفاصيل العميل", call:"اتصال", whatsapp:"واتساب", stat:"الحالة",
@@ -186,8 +186,8 @@ const T = {
   pushDenied:"Notifications are blocked. Allow them for this app in your phone settings.",
   pushNeedPerm:"Please allow notifications in your phone settings.",
   bioOffer:"Unlock the app with Face ID / fingerprint on this device?", enable:"Enable", notNow:"Not now", bioFail:"Couldn't enable. Try again from Settings.",
-  tabs:{new:"New",all:"All",contacted:"Contacted",no_answer:"No answer",interested:"Interested",viewing:"Viewing",won:"Sold",lost:"Not interested",broker:"Brokers",followup:"Follow-ups"},
-  status:{new:"New",contacted:"Contacted",no_answer:"No answer",interested:"Interested",viewing:"Viewing",won:"Sold",lost:"Not interested",broker:"Broker"},
+  tabs:{new:"New",all:"All",contacted:"Contacted",no_answer:"No answer",interested:"Interested",viewing:"Viewing",won:"Sold",lost:"Not interested",broker:"Brokers",wrong_number:"Wrong number",followup:"Follow-ups"},
+  status:{new:"New",contacted:"Contacted",no_answer:"No answer",interested:"Interested",viewing:"Viewing",won:"Sold",lost:"Not interested",broker:"Broker",wrong_number:"Wrong number"},
   noLeads:"No leads here yet.", noName:"No name",
   ocTitleCall:"How did the call go?", ocTitleWa:"How did the WhatsApp chat go?", oc:{no_answer:"No answer",contacted:"Answered, spoke",interested:"Interested",viewing:"Booked a viewing",lost:"Not interested"}, skipLog:"Close without logging", nextTitle:"When is the next follow-up?", viewTitle:"When is the viewing?", in2h:"In 2 hours", tom11:"Tomorrow 11 AM", in2d:"In 2 days", in1w:"In a week", noDate:"No date", pickDate:"Or pick a time", logBtn:"Log contact outcome", attempts:"Call attempts: {n}", lastTry:"last {x}", actCall:"Call", actWa:"WhatsApp", history:"Contact history & notes", pastDate:"You can't pick a time in the past. Choose an upcoming time.", owner:"Assigned to", unassigned:"Unassigned", overdue:"Overdue", today:"Today", tomorrow:"Tomorrow", dayAfter:"Day after tomorrow", thisWeek:"Later this week", later:"Later", late:"Late", daysLate:"{n} day(s) late", lateToday:"Missed today", whoAll:"Whole team", mine:"Assigned to me", noFollow:"No follow-ups scheduled.", showFor:"Show follow-ups for",
   leadTitle:"Lead details", call:"Call", whatsapp:"WhatsApp", stat:"Status",
@@ -394,7 +394,7 @@ function leadCard(l, extra=""){
 }
 function followupsHtml(){
   let who = "all"; try { who = sessionStorage.getItem("who") || "all"; } catch {}
-  const fl = leads.filter(l => l.next_follow_up && !["won","lost"].includes(l.status)
+  const fl = leads.filter(l => l.next_follow_up && !["won","lost","wrong_number"].includes(l.status)
       && (who==="all" || (who==="me" ? l.assigned_to===me.user_id : l.assigned_to===who)))
     .sort((a,b)=> new Date(a.next_follow_up) - new Date(b.next_follow_up));
   const sod = new Date(); sod.setHours(0,0,0,0); const DAY = 86400000, now = Date.now();
@@ -443,10 +443,10 @@ async function listView(){
   const tb = T[LANG].tabs;
   const counts = Object.fromEntries(Object.keys(T.ar.status).map(k=>[k,leads.filter(l=>l.status===k).length]));
   const today = new Date(); today.setHours(23,59,59);
-  const due = (l)=> l.next_follow_up && new Date(l.next_follow_up)<=today && !["won","lost"].includes(l.status);
+  const due = (l)=> l.next_follow_up && new Date(l.next_follow_up)<=today && !["won","lost","wrong_number"].includes(l.status);
   counts.followup = leads.filter(due).length;
   const list = leads.filter(l => filter==="all" ? true : filter==="followup" ? due(l) : l.status===filter);
-  const keys = ["new","all","contacted","no_answer","interested","viewing","won","lost","broker","followup"];
+  const keys = ["new","all","contacted","no_answer","interested","viewing","won","lost","broker","wrong_number","followup"];
   const tabsHtml = `<div class="tabs">${keys.map(k=>`<button data-f="${k}" class="${filter===k?"on":""}">${tb[k]}${(k==="new"||k==="followup")&&counts[k]?`<span class="count">${counts[k]}</span>`:""}</button>`).join("")}</div>`;
   view.innerHTML = (await banners()) + (me.role==="admin" ? `<div id="cpl">${cplHtml()}</div>` : "") + tabsHtml + (filter==="followup" ? followupsHtml() : (list.length ? list.map(l=>leadCard(l)).join("") : `<div class="empty">${ic("inbox",36)}${t("noLeads")}</div>`));
   if (me.role==="admin") loadCpl();
